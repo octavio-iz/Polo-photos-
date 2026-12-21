@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polo · Octavio Izaurralde</title>
+<meta name="description" content="Polo action photography by Octavio Izaurralde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--ink:#f5f5f7;--dim:#a1a1a6;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--acc:#3fd1c1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,label.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label.btn:focus-within,figure:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* top bar */
+header.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-left));background:rgba(10,11,13,.55);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+.sig{font:700 28px/1 Caveat,cursive;letter-spacing:.2px}
+.bar nav{display:flex;gap:6px}
+.bar nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px}
+.bar nav a:hover{color:var(--ink);background:var(--card)}
+
+/* hero */
+.hero{position:relative;height:min(78vh,820px);min-height:440px;overflow:hidden;cursor:zoom-in}
+.hero .ph,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,0) 45%,rgba(10,11,13,.92) 100%);pointer-events:none}
+.hero .t{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1240px;margin:0 auto;padding:0 max(20px,4vw) 36px;pointer-events:none}
+.hero h1{margin:0;font:700 clamp(64px,13vw,132px)/.9 Caveat,cursive}
+.hero p{margin:8px 0 0;color:#d2d2d7;font-size:17px}
+
+/* placeholder frames */
+.ph{display:grid;place-items:center;background:
+  radial-gradient(120% 90% at 20% 0%,rgba(63,209,193,.16),transparent 55%),
+  radial-gradient(100% 80% at 100% 100%,rgba(255,255,255,.07),transparent 60%),#15171b}
+.ph span{display:grid;justify-items:center;gap:8px;color:var(--dim);font-size:14px;text-align:center}
+.ph svg{width:64px;height:64px;opacity:.55}
+
+main{max-width:1240px;margin:0 auto;padding:40px max(16px,3vw) 24px}
+.intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.intro h2{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.4px}
+.intro p{margin:6px 0 0;color:var(--dim);max-width:60ch}
+
+/* justified gallery */
+.g{display:flex;flex-wrap:wrap;gap:10px}
+.g::after{content:"";flex-grow:1e4}
+.g figure{position:relative;margin:0;flex:calc(var(--r)*100) 1 calc(var(--r)*230px);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#15171b}
+.g figure>*{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
+.g figure:hover>*{transform:scale(1.03)}
+.g figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);aspect-ratio:auto;pointer-events:none}
+
+/* preview panel */
+.try{margin:40px 0 0;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.try h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.try p{margin:0;color:var(--dim);font-size:15px;max-width:58ch}
+.try .acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:500;font-size:15px}
+.btn.pri{background:var(--ink);color:#0a0b0d;border-color:transparent}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+footer{max-width:1240px;margin:0 auto;padding:28px max(16px,3vw) 48px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(5,5,7,.96);display:none;grid-template-rows:auto 1fr auto;touch-action:pan-y}
+.lb.on{display:grid}
+.lb .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:var(--dim);font-size:14px}
+.lb .stage{position:relative;display:grid;place-items:center;padding:0 64px;overflow:hidden}
+.lb .stage>*{max-width:100%;max-height:calc(100vh - 140px);border-radius:6px;object-fit:contain}
+.lb .stage .ph{width:min(90vw,1000px);aspect-ratio:var(--r,1.5);max-height:calc(100vh - 140px)}
+.lb .cap{min-height:52px;padding:10px 16px 18px;text-align:center;color:#d2d2d7;font-size:15px}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);display:grid;place-items:center;padding:0}
+.ic svg{width:20px;height:20px}
+.lb .prev,.lb .next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:12px}.lb .next{right:12px}
+@media(max-width:600px){.lb .stage{padding:0 8px}.lb .prev,.lb .next{top:auto;bottom:-56px;transform:none}.lb .prev{left:calc(50% - 56px)}.lb .next{right:calc(50% - 56px)}.lb .cap{padding-bottom:70px}.bar nav a.hide{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="sig">Octavio</span>
+  <nav><a href="#work">Gallery</a></nav>
+</header>
+
+<section class="hero" id="hero" tabindex="0" aria-label="Open the lead photo">
+  <div class="t">
+    <h1>Polo</h1>
+    <p>Action photography by Octavio Izaurralde</p>
+  </div>
+</section>
+
+<main>
+  <div class="intro" id="work">
+    <div>
+      <h2>Selected frames</h2>
+      <p>Tap any photo to see it full screen.</p>
+    </div>
+  </div>
+  <div class="g" id="g"></div>
+
+
+</main>
+
+<footer><span>© Octavio Izaurralde</span><span>Polo · action photography</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="top"><span id="count"></span><button class="ic" id="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stage" id="stage">
+    <button class="ic prev" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ic next" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="cap" id="cap"></div>
+</div>
+
+<script>
+{
+  // Photo list: index 0 is the hero. Captions stay empty until the real facts are known.
+  // When the photos arrive, set src (and caption only where the event, place or year is confirmed).
+  // Photos from the Polo-photos- repo, resized for the web. The first one is the lead photo. Full-size originals are in "Polo Pics _ finals".
+  const mine = [
+    { src: "web/polo-08.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-01.jpg", r: 1.2079, caption: "" },
+    { src: "web/polo-02.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-03.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-04.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-05.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-06.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-07.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-09.jpg", r: 1.3333, caption: "" },
+    { src: "web/polo-10.jpg", r: 1.5000, caption: "" }
+  ];
+  const frames = [1.5, 1.5, .667, 1.5, 1.5, .667, 1.5, 1.5, 1.5, .667, 1.5, 1.5, 1.5]
+    .map(r => ({ src: "", r, caption: "" }));
+  const blank = mine.length ? mine.slice() : frames;
+  let photos = blank.slice();
+  let cur = 0;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+  const shape = r => r > 1.1 ? "landscape" : r < .9 ? "portrait" : "square";
+  const media = (p, i) => p.src
+    ? `<img src="${esc(p.src)}" alt="${esc(p.caption || "Polo photograph " + (i + 1))}" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">`
+    : `<div class="ph" role="img" aria-label="Empty frame ${i + 1}"><span>${icon}${i === 0 ? "Lead photo" : "Photo " + (i + 1)} · ${shape(p.r)}</span></div>`;
+
+  function render() {
+    $("hero").querySelector(".ph,img")?.remove();
+    $("hero").insertAdjacentHTML("afterbegin", media(photos[0], 0));
+    $("g").innerHTML = photos.slice(1).map((p, k) => {
+      const i = k + 1;
+      return `<figure tabindex="0" data-i="${i}" style="--r:${p.r.toFixed(3)}" aria-label="Open photo ${i + 1}">${media(p, i)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`;
+    }).join("");
+  }
+
+  function show(i) {
+    cur = (i + photos.length) % photos.length;
+    const p = photos[cur], stage = $("stage");
+    stage.querySelector(".ph,img")?.remove();
+    stage.insertAdjacentHTML("afterbegin", media(p, cur));
+    stage.style.setProperty("--r", p.r);
+    $("count").textContent = `${cur + 1} / ${photos.length}`;
+    $("cap").textContent = p.caption || "";
+  }
+  function open(i) { show(i); $("lb").classList.add("on"); document.body.style.overflow = "hidden"; $("x").focus(); }
+  function close() { $("lb").classList.remove("on"); document.body.style.overflow = ""; }
+
+  $("hero").addEventListener("click", () => open(0));
+  $("g").addEventListener("click", e => { const f = e.target.closest("figure"); if (f) open(+f.dataset.i); });
+  document.addEventListener("keydown", e => {
+    if ($("lb").classList.contains("on")) {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") show(cur + 1);
+      else if (e.key === "ArrowLeft") show(cur - 1);
+    } else if (e.key === "Enter" || e.key === " ") {
+      const f = e.target.closest?.("figure,#hero");
+      if (f) { e.preventDefault(); open(f.id === "hero" ? 0 : +f.dataset.i); }
+    }
+  });
+  $("x").addEventListener("click", close);
+  $("prev").addEventListener("click", () => show(cur - 1));
+  $("next").addEventListener("click", () => show(cur + 1));
+  $("lb").addEventListener("click", e => { if (e.target.id === "stage" || e.target.id === "lb") close(); });
+
+  let sx = null;
+  $("stage").addEventListener("pointerdown", e => { sx = e.clientX; });
+  $("stage").addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
